@@ -1,7 +1,7 @@
 {
-  "name": "[Your Name]",
-  "short_name": "[Short Name]",
-  "description": "Portfolio of [Your Name] — [Your brief description, e.g., CS graduate, Software Engineer, and open-source contributor.]",
+  "name": "Prof. Dr. Arif Çetin",
+  "short_name": "Prof. Dr. Arif Çetin",
+  "description": "Prof. Dr. Arif Çetin · Marmara Üniversitesi Spor Bilimleri Fakültesi",
   "start_url": "/",
   "scope": "/",
   "icons": [
