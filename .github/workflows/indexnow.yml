@@ -1,0 +1,26 @@
+name: IndexNow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      before:
+        description: "Base commit for replaying missed page changes (full SHA)"
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify published pages and notify IndexNow
+        env:
+          BEFORE: ${{ github.event.before || inputs.before }}
+        run: python3 .github/indexnow.py
